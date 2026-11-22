@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="owm-build" content="1795374324">
-<script>(function(){var B="1795374324",DASH=true;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
+<meta name="owm-build" content="1795374952">
+<script>(function(){var B="1795374952",DASH=true;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
 
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -254,6 +254,20 @@ select.ctl,input.ctl{height:38px;border:1px solid var(--line-2);border-radius:8p
 .vl-act{display:flex;gap:6px}.vl-act i{font-style:normal}
 .vl-more{justify-self:start;margin-top:4px}
 @media (max-width:700px){.vl-row{grid-template-columns:46px minmax(0,1fr) auto;row-gap:2px}.vl-dev{grid-column:3}.vl-pg{grid-column:2/4}.vl-act{grid-column:2/4}.vl-act:empty{display:none}.vline{margin-left:22px}}
+.gd-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 18px 4px}
+.gd-sum>div{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.gd-sum .k{font-size:12.5px;color:var(--muted);font-weight:600}.gd-sum b{font-size:22px}.gd-sum .s{font-size:12px;color:var(--muted)}
+.pos{color:var(--green-text)}.neg{color:#C2410C}
+.gd-wrap{position:relative;margin:6px 18px 0;height:230px}
+.gd-wrap svg{position:absolute;inset:0;width:100%;height:100%}
+.gd-in{fill:#1F9D55}.gd-out{fill:#E8833A}.gd-zero{stroke:var(--line-2);stroke-width:1;vector-effect:non-scaling-stroke}.gd-today{fill:var(--green-soft);opacity:.6}
+.gd-x{position:absolute;left:0;right:0;bottom:-2px;height:16px}.gd-x span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--muted)}
+.g-legend .gd-l-in i,.g-legend .gd-l-out i{width:10px!important;height:10px!important;border:0!important;border-radius:3px;background:#1F9D55!important}.g-legend .gd-l-out i{background:#E8833A!important}
+.gd-list{display:grid;gap:2px;padding:4px 18px 14px}
+.gd-day{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;padding:8px 10px;border-radius:8px}
+.gd-day:nth-child(odd){background:var(--surface-2)}
+.gd-it{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}.gd-it em{font-style:normal;font-weight:700;white-space:nowrap}
+@media (max-width:700px){.gd-sum{grid-template-columns:1fr}.gd-day{grid-template-columns:1fr;gap:2px}.gd-wrap{margin:6px 10px 0}}
 .fin-nav{display:inline-flex;align-items:center;gap:6px;margin-inline-end:6px}
 .fin-nav b{min-width:128px;text-align:center;font-size:15px}
 .fin-cap{caption-side:top;text-align:start;padding:10px 16px 0;color:var(--muted);font-size:13px}
@@ -2380,11 +2394,40 @@ function chg(a,b){ if(!b) return null; return Math.round((a-b)/Math.abs(b)*100);
 function chgTag(p,label){ if(p===null) return '<span class="gt flat">—</span>'; var c=p>2?"up":(p<-2?"down":"flat");
   return '<span class="gt '+c+'">'+(c==="up"?'<svg class="i" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg>':c==="down"?'<svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>':'')+(p>0?"+":"")+p+'%</span>'+(label?'<span class="gl">'+label+'</span>':''); }
 var GSER=[["rev","Revenue"],["cost","Costs"],["net","Net profit"]];
-function growthData(ws){ var n=ui.gRange||6, out=[]; for(var i=n-1;i>=0;i--) out.push(monthStats(ws,addMonths(YM,-i)));
+function growthData(ws){ var n=ui.gRange||6; if(n<2) n=6; var out=[]; for(var i=n-1;i>=0;i--) out.push(monthStats(ws,addMonths(YM,-i)));
   var first=out.findIndex(function(d){ return d.rev>0; }); return first<0?[]:out.slice(first); }
+/* one month, day by day: money that came in (payments received) and went out (costs) */
+function dayMoney(ym){ var days={}, add=function(d,k,amt,label){ if(!amt||d.slice(0,7)!==ym) return; var o=days[d]=days[d]||{inn:0,out:0,items:[]}; o[k]+=amt; o.items.push({k:k,amt:amt,label:label}); };
+  S.invoices.forEach(function(i){ var nm=invClient(i).name, dep=splitPct(i)&&i.depositAt;
+    if(dep) add(i.depositAt,"inn",depAmt(i),nm+" · upfront ("+i.number+")");
+    if(i.status==="paid"&&i.paidAt) add(i.paidAt,"inn",invTotal(i)-(dep?depAmt(i):0),nm+(dep?" · rest":"")+" ("+i.number+")"); });
+  varExp("m",ym).forEach(function(e){ add(e.date,"out",+e.amount,e.desc||e.category||"Cost"); });
+  fixedFor("m",ym).forEach(function(f){ add(fixedPaid(f,ym)||fixedDue(f,ym),"out",fixedAmt(f,ym),f.name+" (monthly)"); });
+  return days; }
+function growthDaily(head){
+  var ym=ui.expMonth||YM; if(ym>YM) ym=YM; var dm=dayMoney(ym), n=daysIn(ym), last=ym===YM?+TODAY.slice(8):n;
+  var tin=0,tout=0, mi=1, mo=1; Object.keys(dm).forEach(function(d){ tin+=dm[d].inn; tout+=dm[d].out; mi=Math.max(mi,dm[d].inn); mo=Math.max(mo,dm[d].out); });
+  var W=1000,H=230,top=10,bot=22, span=H-top-bot, y0=top+span*(mi/(mi+mo)), sc=span/(mi+mo), slot=W/n, bw=Math.max(4,Math.min(slot-6,22)), bars="", hits="", lab="";
+  for(var dd=1;dd<=n;dd++){ var d=ym+"-"+pad(dd), o=dm[d], x=(dd-1)*slot+(slot-bw)/2;
+    if(o&&o.inn){ var hi=Math.max(2,o.inn*sc); bars+='<rect class="gd-in" x="'+x.toFixed(1)+'" y="'+(y0-hi).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hi.toFixed(1)+'" rx="3"/>'; }
+    if(o&&o.out){ var ho=Math.max(2,o.out*sc); bars+='<rect class="gd-out" x="'+x.toFixed(1)+'" y="'+y0.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+ho.toFixed(1)+'" rx="3"/>'; }
+    var tip=fmtDay(d)+(o?(": in "+money0(o.inn)+" · out "+money0(o.out)+" · "+o.items.map(function(it){ return (it.k==="inn"?"+":"−")+money0(it.amt)+" "+it.label; }).join(" | ")):": nothing");
+    hits+='<rect x="'+((dd-1)*slot).toFixed(1)+'" y="0" width="'+slot.toFixed(1)+'" height="'+H+'" fill="transparent" data-tip="'+esc(tip)+'"/>';
+    if(dd===1||dd%5===0||dd===n) lab+='<span style="left:'+(((dd-0.5)*slot)/W*100).toFixed(2)+'%">'+dd+'</span>'; }
+  var todayX=ym===YM?(((+TODAY.slice(8))-0.5)*slot):-1;
+  var svg='<div class="gd-wrap"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Money in and out each day of '+fmtM(ym)+'">'+
+    (todayX>=0?'<rect x="'+((+TODAY.slice(8)-1)*slot).toFixed(1)+'" y="0" width="'+slot.toFixed(1)+'" height="'+H+'" class="gd-today"/>':'')+
+    '<line x1="0" x2="'+W+'" y1="'+y0.toFixed(1)+'" y2="'+y0.toFixed(1)+'" class="gd-zero"/>'+bars+hits+'</svg><div class="gd-x">'+lab+'</div></div>';
+  var list=Object.keys(dm).sort().reverse();
+  return '<section class="card growth">'+head+
+    '<div class="gd-sum"><div><span class="k">Came in</span><b class="pos">'+money0(tin)+'</b><span class="s">payments received in '+fmtM(ym).split(" ")[0]+'</span></div><div><span class="k">Went out</span><b class="neg">'+money0(tout)+'</b><span class="s">costs in '+fmtM(ym).split(" ")[0]+'</span></div><div><span class="k">Left over</span><b'+(tin-tout<0?' class="neg"':'')+'>'+money0(tin-tout)+'</b><span class="s">came in − went out</span></div></div>'+
+    '<div class="g-legend"><span class="lg gd-l-in"><i></i>Came in</span><span class="lg gd-l-out"><i></i>Went out</span><span class="muted small">Hover a day to see what it was · use the arrows at the top to change month</span></div>'+svg+
+    (list.length?'<details class="g-table" open><summary>Day by day</summary><div class="gd-list">'+list.map(function(d){ var o=dm[d]; return '<div class="gd-day"><b>'+esc(fmtDay(d))+'</b><div>'+o.items.map(function(it){ return '<div class="gd-it"><span>'+esc(it.label)+'</span><em class="'+(it.k==="inn"?"pos":"neg")+'">'+(it.k==="inn"?"+":"−")+money0(it.amt)+'</em></div>'; }).join("")+'</div></div>'; }).join("")+'</div></details>':'<div class="empty">No payments or costs recorded in '+fmtM(ym)+' yet.</div>')+'</section>'; }
 function growthCard(ws){
   var d=growthData(ws), n=ui.gRange||6, L=d.length;
-  var head='<div class="card-h"><div><h2>Are we growing?</h2><div class="small muted">'+(ws==="m"?"Invoiced revenue":"Bookings revenue")+', costs and net profit per month</div></div><div class="seg">'+[[6,"6 months"],[12,"12 months"]].map(function(x){ return '<button data-act="gRange" data-v="'+x[0]+'" aria-pressed="'+(n===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div></div>';
+  if(ws!=="m" && n===1) n=6;
+  var head='<div class="card-h"><div><h2>Are we growing?</h2><div class="small muted">'+(n===1?"Money in and out each day of "+fmtM(ui.expMonth&&ui.expMonth<=YM?ui.expMonth:YM):(ws==="m"?"Invoiced revenue":"Bookings revenue")+", costs and net profit per month")+'</div></div><div class="seg">'+(ws==="m"?[[1,"1 month"],[6,"6 months"],[12,"12 months"]]:[[6,"6 months"],[12,"12 months"]]).map(function(x){ return '<button data-act="gRange" data-v="'+x[0]+'" aria-pressed="'+(n===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div></div>';
+  if(n===1) return growthDaily(head);
   if(L<2) return '<section class="card growth">'+head+'<div class="empty">Not enough history yet. The chart fills in month by month'+(ws==="m"?' as you invoice.':' as bookings come in.')+'</div></section>';
   var a=d[L-1], b=d[L-2], f=d[0];
   var avg=f.rev>0?Math.round((Math.pow(a.rev/f.rev,1/(L-1))-1)*100):null;
