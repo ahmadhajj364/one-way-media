@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="owm-build" content="1794706064">
-<script>(function(){var B="1794706064",DASH=true;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
+<meta name="owm-build" content="1795373431">
+<script>(function(){var B="1795373431",DASH=true;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
 
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -201,6 +201,12 @@ select.ctl,input.ctl{height:38px;border:1px solid var(--line-2);border-radius:8p
 .pay-parts{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
 .pay-parts[hidden],#statusF[hidden]{display:none!important}
 .pay-part{font-weight:500}
+.pay-line{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.pay-date{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.pay-date input{height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 8px;font:inherit;color:var(--text);background:var(--surface)}
+.pay-date[hidden],.paid-on[hidden]{display:none!important}
+.paid-on{display:grid;gap:6px;margin-top:10px}
+.paid-on label{font-size:13px;font-weight:600;color:var(--muted)}
 .bp-day{position:relative}
 .bp-day.multi-day{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
 .bp-cnt{position:absolute;top:2px;right:3px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--amber);color:#fff;font:700 10px/15px system-ui,sans-serif;font-style:normal;text-align:center}
@@ -1417,14 +1423,18 @@ function invClient(i){ if(i.clientId){ var f=S.clients.find(function(c){ return 
 function client(id){ return S.clients.find(function(c){ return c.id===id; }) || {id:"",name:"(deleted client)",color:"#98A2B3",phone:"",email:"",address:"",contact:"",services:[],fee:0,start:TODAY}; }
 function itemsTotal(doc){ var sub=sum(doc.items,function(i){ return (+i.q||0)*(+i.p||0); }); var tax=sub*(+doc.tax||0)/100; return {sub:sub,tax:tax,total:sub+tax}; }
 /* two-part invoices: the split sentence always sits on top of the payment terms; anything written by hand stays under it */
-function termsFor(terms,split){ var rest=String(terms||"").replace(/^\s*\d+% is paid upfront and \d+% once the work is done\.[ \t]*\n?/,"").replace(/^\s+/,"");
-  if(split){ if(rest.trim()===String(S.settings.invTerms||"").trim()) rest=""; return split+"% is paid upfront and "+(100-split)+"% once the work is done."+(rest?"\n"+rest:""); }
+function termsFor(terms,split,fix,total){ var rest=String(terms||"").replace(/^\s*\d+% is paid upfront and \d+% once the work is done\.[ \t]*\n?/,"").replace(/^\s*\$[\d,.]+ is paid upfront and the rest \(\$[\d,.]+\) once the work is done\.[ \t]*\n?/,"").replace(/^\s+/,"");
+  if(split){ if(rest.trim()===String(S.settings.invTerms||"").trim()) rest=""; return (+fix>0?money(fix)+" is paid upfront and the rest ("+money(Math.max(0,(+total||0)-fix))+") once the work is done.":split+"% is paid upfront and "+(100-split)+"% once the work is done.")+(rest?"\n"+rest:""); }
   return rest||S.settings.invTerms||""; }
-function termsLive(){ var ta=document.getElementById("d-terms"); if(!ta||!document.getElementById("d-split")) return; var on=fv("d-split")==="1", p=Math.round(+fv("d-splitpct")||0); if(on&&!(p>=1&&p<=99)) return; ta.value=termsFor(ta.value,on?p:0); }
+function termsLive(){ var ta=document.getElementById("d-terms"); if(!ta||!document.getElementById("d-split")) return; var on=fv("d-split")==="1", p=Math.round(+fv("d-splitpct")||0); if(on&&!(p>=1&&p<=99)) return; var fx=+fv("d-splitamt")||0, tt=itemsTotal({items:readItems(),tax:+fv("d-tax")||0}).total; ta.value=termsFor(ta.value,on?p:0,on&&fx>0&&fx<tt?fx:0,tt); }
 document.addEventListener("input",function(ev){ if(ev.target&&ev.target.id==="d-splitpct") termsLive(); });
-function splitCalcUpd(){ var box=document.getElementById("splitCalc"); if(!box || !document.getElementById("items")) return; var t=itemsTotal({items:readItems(),tax:+fv("d-tax")||0}).total, p=+fv("d-splitpct")||0;
-  box.textContent = p>=1&&p<=99 ? "Upfront "+money(Math.round(t*p)/100)+" · Once done "+money(t-Math.round(t*p)/100) : "Type a % between 1 and 99.";
-  var l1=document.getElementById("pay1L"), l2=document.getElementById("pay2L"); if(l1&&l2&&p>=1&&p<=99){ l1.textContent="Before we start: "+p+"% ("+money(Math.round(t*p)/100)+") received"; l2.textContent="After delivery: "+(100-p)+"% ("+money(t-Math.round(t*p)/100)+") received"; } }
+function splitCalcUpd(){ var box=document.getElementById("splitCalc"); if(!box || !document.getElementById("items")) return; var t=itemsTotal({items:readItems(),tax:+fv("d-tax")||0}).total, p=+fv("d-splitpct")||0, fx=+fv("d-splitamt")||0;
+  if(fx>0 && t>0){ if(fx>=t){ box.textContent="The upfront amount must be less than the total ("+money(t)+")."; return; } var pp=Math.min(99,Math.max(1,Math.round(fx/t*100))), pe=document.getElementById("d-splitpct"); if(pe && document.activeElement!==pe) pe.value=pp; p=pp; }
+  var dep=fx>0&&fx<t?fx:Math.round(t*p)/100;
+  box.textContent = p>=1&&p<=99 ? "Upfront "+money(dep)+" · Once done "+money(t-dep) : "Type a % between 1 and 99, or an exact amount.";
+  var l1=document.getElementById("pay1L"), l2=document.getElementById("pay2L"); if(l1&&l2&&p>=1&&p<=99){ l1.textContent="Before we start: "+(fx>0?"":p+"% ")+"("+money(dep)+") received"; l2.textContent="After delivery: "+(fx>0?"":(100-p)+"% ")+"("+money(t-dep)+") received"; } }
+document.addEventListener("input",function(ev){ if(!ev.target) return; if(ev.target.id==="d-splitpct"){ var a=document.getElementById("d-splitamt"); if(a&&a.value){ a.value=""; } splitCalcUpd(); }
+  else if(ev.target.id==="d-splitamt"){ splitCalcUpd(); termsLive(); } });
 ["input","change","click"].forEach(function(evn){ document.addEventListener(evn,function(ev){ if(ev.target && ev.target.closest && ev.target.closest('form[data-form="invoice"]')) setTimeout(splitCalcUpd,0); }); });
 function invStatus(i){ return i.status==="paid" ? "paid" : (partPaid(i) ? "part" : (i.due && i.due < TODAY ? "overdue" : "unpaid")); }
 function quoteStatus(q){ return q.status==="sent" && q.validUntil && q.validUntil < TODAY ? "expired" : q.status; }
@@ -1434,13 +1444,14 @@ function lateFee(i){ if(i.waiveLate) return 0; return i.status==="paid" ? (+i.la
 function invTotal(i){ return itemsTotal(i).total+lateFee(i); }
 /* two-part payment: an upfront % (deposit) and the rest once the work is done */
 function splitPct(i){ var p=+i.split||0; return p>0&&p<100?p:0; }
-function depAmt(i){ var p=splitPct(i); return p?Math.round(itemsTotal(i).total*p)/100:0; }
+function depAmt(i){ var p=splitPct(i); if(!p) return 0; var t=itemsTotal(i).total; if(+i.depFix>0) return Math.min(+i.depFix,t); return Math.round(t*p)/100; }
+function splitLabel(i){ return +i.depFix>0?money(depAmt(i)):splitPct(i)+"%"; }
 function partPaid(i){ return !!(splitPct(i) && i.depositAt && i.status!=="paid"); }
 function invOwed(i){ return i.status==="paid"?0:Math.max(0,invTotal(i)-(partPaid(i)?depAmt(i):0)); }
 function amtDueNow(i){ return splitPct(i)&&!i.depositAt&&i.status!=="paid" ? depAmt(i)+lateFee(i) : invOwed(i); }
 function cashIn(i,ym){ var v=0, dep=splitPct(i)&&i.depositAt; if(dep && i.depositAt.slice(0,7)===ym) v+=depAmt(i); if(i.status==="paid" && (i.paidAt||"").slice(0,7)===ym) v+=invTotal(i)-(dep?depAmt(i):0); return v; }
-function splitSub(i){ var p=splitPct(i); if(!p) return ""; return '<div class="late-sub">'+p+'% upfront'+(i.status==="paid"?'':(i.depositAt?' received · '+money0(invOwed(i))+' left':' · '+money0(depAmt(i))+' due first'))+'</div>'; }
-function payBtn(i,sz){ if(splitPct(i)&&!i.depositAt&&i.status!=="paid") return '<button class="btn'+sz+'" data-act="markDeposit" data-id="'+i.id+'" title="The upfront '+splitPct(i)+'% was received">'+ico("check")+'Upfront paid</button>';
+function splitSub(i){ var p=splitPct(i); if(!p) return ""; return '<div class="late-sub">'+splitLabel(i)+' upfront'+(i.status==="paid"?'':(i.depositAt?' received · '+money0(invOwed(i))+' left':' · '+money0(depAmt(i))+' due first'))+'</div>'; }
+function payBtn(i,sz){ if(splitPct(i)&&!i.depositAt&&i.status!=="paid") return '<button class="btn'+sz+'" data-act="markDeposit" data-id="'+i.id+'" title="The upfront '+splitLabel(i)+' was received">'+ico("check")+'Upfront paid</button>';
   return '<button class="btn'+sz+'" data-act="markPaid" data-id="'+i.id+'">'+ico("check")+(partPaid(i)?'Rest paid':(sz?'Paid':'Mark paid'))+'</button>'; }
 function nextFU(l){ if(l.stage!=="quote_sent" || !l.quoteSentAt) return null; var n=l.followups.length; if(n>=3) return {n:4}; return {n:n+1,date:addDays(l.quoteSentAt,S.settings.gaps[n])}; }
 function wouldLate(i){ return i.status==="paid"?+i.lateFeeCharged||0:lateFeeOn(Object.assign({},i,{waiveLate:false}),TODAY); }
@@ -1696,8 +1707,8 @@ function buildDoc(kind,d){
   var sx=0;
   if(isInv && splitPct(d)){ var sp=splitPct(d), dp=depAmt(d), bl=t.total+lf-dp, yy=end+90+sh;
     font(doc,"normal",8.5); T(doc,GRAY);
-    doc.text("UPFRONT ("+sp+"%)"+(d.depositAt||d.status==="paid"?" · RECEIVED"+(d.depositAt?" "+pdfDate(d.depositAt):""):" · DUE "+pdfDate(d.due)),465,yy,{align:"right"}); doc.text(num2(dp),R-10,yy,{align:"right"});
-    yy+=19; doc.text("ONCE THE WORK IS DONE ("+(100-sp)+"%)"+(d.status==="paid"?" · RECEIVED":""),465,yy,{align:"right"}); doc.text(num2(bl),R-10,yy,{align:"right"});
+    doc.text("UPFRONT"+(+d.depFix>0?"":" ("+sp+"%)")+(d.depositAt||d.status==="paid"?" · RECEIVED"+(d.depositAt?" "+pdfDate(d.depositAt):""):" · DUE "+pdfDate(d.due)),465,yy,{align:"right"}); doc.text(num2(dp),R-10,yy,{align:"right"});
+    yy+=19; doc.text("ONCE THE WORK IS DONE"+(+d.depFix>0?"":" ("+(100-sp)+"%)")+(d.status==="paid"?" · RECEIVED":""),465,yy,{align:"right"}); doc.text(num2(bl),R-10,yy,{align:"right"});
     sx=46;
     if(partPaid(d)){ yy+=24; P(doc,MINT); doc.roundedRect(360,yy-15,R-360,22,5,5,"F"); font(doc,"bold",9); T(doc,NAVY); doc.text("BALANCE DUE",374,yy); doc.text("$"+num2(bl),R-10,yy,{align:"right"}); sx=70; } }
   var ny=Math.max(589.9,end+105+sh+sx);
@@ -1802,7 +1813,7 @@ function viewDoc(kind,ref,ym){
     foot='<button class="btn" data-act="openInvoice" data-id="'+i.id+'">Edit</button>'+(lateFee(i)?'<button class="btn" data-act="toggleLate" data-id="'+i.id+'">'+ico("x")+'Remove late fee</button>':(i.waiveLate&&wouldLate(i)?'<button class="btn" data-act="toggleLate" data-id="'+i.id+'">'+ico("plus")+'Add late fee back</button>':''))+(i.status!=="paid"?payBtn(i,"")+(invStatus(i)==="overdue"?'<button class="btn" data-act="remindInv" data-id="'+i.id+'">'+ico("wa")+'Remind</button>':''):'')+'<button class="btn" data-act="sendDocWa">'+ico("wa")+'WhatsApp</button><button class="btn" data-act="sendDocMail">'+ico("mail")+'Email</button>';
     CUR={kind:kind,id:i.id,phone:c.phone,email:c.email,first:String((i.toPerson||c.contact)||"").split(" ")[0],msg:i.status==="paid"?"thank you, we received your payment for invoice "+i.number+" ("+money(invTotal(i))+"). Your paid invoice is attached.":
       (partPaid(i)?"thank you, we received the upfront payment of "+money(depAmt(i))+" for invoice "+i.number+". The remaining "+money(invOwed(i))+" is due once the work is done. The invoice is attached.":
-      (splitPct(i)?"please find attached invoice "+i.number+" for "+money(invTotal(i))+". The upfront part ("+splitPct(i)+"%, "+money(depAmt(i))+") is due "+fmtDY(i.due)+", and the remaining "+money(invTotal(i)-depAmt(i))+" once the work is done.":
+      (splitPct(i)?"please find attached invoice "+i.number+" for "+money(invTotal(i))+". The upfront part ("+(+i.depFix>0?"":splitPct(i)+"%, ")+money(depAmt(i))+") is due "+fmtDY(i.due)+", and the remaining "+money(invTotal(i)-depAmt(i))+" once the work is done.":
       "please find attached invoice "+i.number+" for "+money(invTotal(i))+", due "+fmtDY(i.due)+".")),subject:"Invoice "+i.number+" – One Way Media"};
   } else if(kind==="cal"){
     var cc=ref?client(ref):null, mo=ym.ym||ym.from.slice(0,7); built=buildCalendar(ref,ym.from,ym.to); title=ref?"Posting calendar":"Team calendar"; var plab=calPeriodLabel(cc,ym); sub=(cc?esc(cc.name)+" · ":"")+plab;
@@ -2979,11 +2990,11 @@ function invoiceModal(inv,prefill){
   openModal(isNew?"New invoice":"Invoice "+inv.number,
     '<form class="form" data-form="invoice" data-id="'+inv.id+'" data-month="'+(inv.month||"")+'">'+
     '<div class="frow three"><div class="f"><label for="d-num">Invoice no.</label><input id="d-num" value="'+esc(inv.number)+'"></div><div class="f"><label for="d-issue">Issue date</label><input id="d-issue" type="date" value="'+inv.issue+'"></div><div class="f"><label for="d-due">Due date</label><input id="d-due" type="date" value="'+inv.due+'"></div></div>'+
-    '<div class="frow"><div class="f"><label for="d-client">Bill to</label><select id="d-client">'+clientOptions(other?"":inv.clientId)+'<option value="__other"'+(other?" selected":"")+'>Someone else – type the name</option></select></div><div class="f" id="statusF"'+(splitPct(inv)?" hidden":"")+'><label for="d-status">Status</label><select id="d-status"><option value="unpaid"'+(inv.status!=="paid"&&!partPaid(inv)?" selected":"")+'>Unpaid</option><option value="deposit"'+(splitPct(inv)?"":" hidden disabled")+(partPaid(inv)?" selected":"")+'>Upfront part received</option><option value="paid"'+(inv.status==="paid"?" selected":"")+'>Paid</option></select></div></div>'+
-    (function(){ var sp=splitPct(inv); setTimeout(splitCalcUpd,0); return '<div class="frow"><div class="f"><label for="d-split">How the client pays</label><select id="d-split"><option value="0">All at once</option><option value="1"'+(sp?" selected":"")+'>In two parts: upfront, then the rest once done</option></select></div><div class="f" id="splitPctF"'+(sp?"":" hidden")+'><label for="d-splitpct">Upfront part (%)</label><input id="d-splitpct" type="number" min="1" max="99" step="1" inputmode="numeric" value="'+(sp||S.settings.lastSplit||50)+'"></div></div><p class="hint" id="splitCalc" style="margin:-4px 0 0"'+(sp?"":" hidden")+'></p>'+
+    '<div class="frow"><div class="f"><label for="d-client">Bill to</label><select id="d-client">'+clientOptions(other?"":inv.clientId)+'<option value="__other"'+(other?" selected":"")+'>Someone else – type the name</option></select></div><div class="f" id="statusF"'+(splitPct(inv)?" hidden":"")+'><label for="d-status">Status</label><select id="d-status"><option value="unpaid"'+(inv.status!=="paid"&&!partPaid(inv)?" selected":"")+'>Unpaid</option><option value="deposit"'+(splitPct(inv)?"":" hidden disabled")+(partPaid(inv)?" selected":"")+'>Upfront part received</option><option value="paid"'+(inv.status==="paid"?" selected":"")+'>Paid</option></select><div class="paid-on" id="paidOnW"'+(inv.status==="paid"?"":" hidden")+'><label for="d-paidon">Paid on</label><input type="date" id="d-paidon" max="'+TODAY+'" value="'+(inv.paidAt||TODAY)+'"></div></div></div>'+
+    (function(){ var sp=splitPct(inv); setTimeout(splitCalcUpd,0); return '<div class="frow"><div class="f"><label for="d-split">How the client pays</label><select id="d-split"><option value="0">All at once</option><option value="1"'+(sp?" selected":"")+'>In two parts: upfront, then the rest once done</option></select></div><div class="f" id="splitPctF"'+(sp?"":" hidden")+'><label for="d-splitpct">Upfront part (%)</label><input id="d-splitpct" type="number" min="1" max="99" step="1" inputmode="numeric" value="'+(sp||S.settings.lastSplit||50)+'"></div><div class="f" id="splitAmtF"'+(sp?"":" hidden")+'><label for="d-splitamt">or exact upfront ($)</label><input id="d-splitamt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 50" value="'+(+inv.depFix>0?inv.depFix:"")+'"></div></div><p class="hint" id="splitCalc" style="margin:-4px 0 0"'+(sp?"":" hidden")+'></p>'+
       '<div class="pay-parts" id="payParts"'+(sp?"":" hidden")+'><span class="flabel">Payments received</span>'+
-      '<label class="check pay-part"><input type="checkbox" id="d-pay1"'+((inv.depositAt||inv.status==="paid")&&sp?" checked":"")+'><span id="pay1L">Before we start</span></label>'+
-      '<label class="check pay-part"><input type="checkbox" id="d-pay2"'+(inv.status==="paid"&&sp?" checked":"")+'><span id="pay2L">After delivery</span></label></div>'; })()+
+      '<div class="pay-line"><label class="check pay-part"><input type="checkbox" id="d-pay1"'+((inv.depositAt||inv.status==="paid")&&sp?" checked":"")+'><span id="pay1L">Before we start</span></label><label class="pay-date"'+((inv.depositAt||inv.status==="paid")&&sp?"":" hidden")+' id="pay1W"><span>paid on</span><input type="date" id="d-pay1d" max="'+TODAY+'" value="'+(inv.depositAt||inv.paidAt||TODAY)+'" aria-label="Date the first part was paid"></label></div>'+
+      '<div class="pay-line"><label class="check pay-part"><input type="checkbox" id="d-pay2"'+(inv.status==="paid"&&sp?" checked":"")+'><span id="pay2L">After delivery</span></label><label class="pay-date"'+(inv.status==="paid"&&sp?"":" hidden")+' id="pay2W"><span>paid on</span><input type="date" id="d-pay2d" max="'+TODAY+'" value="'+(inv.paidAt||TODAY)+'" aria-label="Date the rest was paid"></label></div></div>'; })()+
     '<p class="hint" id="billTo" style="margin:-4px 0 0"'+(other?" hidden":"")+'>'+esc([cl.address,cl.email,cl.phone].filter(Boolean).join(" · "))+'</p>'+
     '<div class="frow"><div class="f"><label for="d-person">Client name</label><input id="d-person" value="'+esc(inv.toPerson!=null?inv.toPerson:(other?"":(cl.contact||"")))+'" placeholder="The person you deal with"></div><div class="f"><label for="d-biz">Business name</label><input id="d-biz" value="'+esc(inv.toBiz!=null?inv.toBiz:(other?(inv.toName||""):(cl.name||"")))+'" placeholder="As it should appear on the invoice"></div></div>'+
     '<div class="other-to" id="otherTo"'+(other?"":" hidden")+'>'+
@@ -3021,6 +3032,7 @@ function svcChipsHTML(sel){ sel=sel||[]; var all=SERVICES.slice();
   S.clients.forEach(function(x){ (x.services||[]).forEach(function(v){ if(v && all.indexOf(v)<0) all.push(v); }); }); sel.forEach(function(v){ if(v && all.indexOf(v)<0) all.push(v); });
   return '<div class="f"><span class="flabel">Services</span><div class="chips" id="c-svc-chips">'+all.map(function(v){ return svcChip(v,sel.indexOf(v)>-1); }).join("")+'</div>'+
     '<div class="svc-add"><input id="c-svc-new" maxlength="60" placeholder="Custom service, e.g. Logo design" aria-label="Custom service"><button type="button" class="btn sm" data-act="addSvcChip">'+ico("plus")+'Add</button></div></div>'; }
+function payDates(){ [["d-pay1","pay1W"],["d-pay2","pay2W"]].forEach(function(x){ var c=document.getElementById(x[0]), w=document.getElementById(x[1]); if(c&&w) w.hidden=!c.checked; }); }
 function planToggle(){ var b=document.getElementById("c-bill"), pw=document.querySelector("#modalRoot .plan-wrap"); if(b&&pw) pw.hidden=b.value==="o"; }
 function clientModal(c){
   var isNew=!c; c=c||{id:"",name:"",contact:"",phone:"",email:"",instagram:"",address:"",industry:"",fee:0,start:TODAY,services:[],notes:"",links:"",color:COLORS[S.clients.length%COLORS.length],status:"active"};
@@ -3191,14 +3203,17 @@ function collectDoc(kind,form){
     if(fv("d-client")==="__other"){ d.clientId=""; d.toName=fv("d-biz"); d.toPhone=fv("d-ophone"); d.toEmail=fv("d-oemail"); d.toAddress=fv("d-oaddr"); }
     else { d.clientId=fv("d-client"); delete d.toName; delete d.toPhone; delete d.toEmail; delete d.toAddress; }
     d.toPerson=fv("d-person"); d.toBiz=fv("d-biz"); d.issue=fv("d-issue"); d.due=fv("d-due"); d.month=d.month||form.dataset.month||d.issue.slice(0,7);
-    var stv=fv("d-status"); d.split=fv("d-split")==="1"?Math.round(+fv("d-splitpct")):0; if(d.split) S.settings.lastSplit=d.split;
+    var stv=fv("d-status"); d.split=fv("d-split")==="1"?Math.round(+fv("d-splitpct")):0; d.depFix=0;
+    if(d.split){ var _fx=+fv("d-splitamt")||0, _tt=itemsTotal(d).total; if(_fx>0 && _fx<_tt){ d.depFix=Math.round(_fx*100)/100; d.split=Math.min(99,Math.max(1,Math.round(_fx/_tt*100))); } else S.settings.lastSplit=d.split; }
     d.status=stv==="paid"?"paid":"unpaid";
     if(stv==="deposit" && d.split) d.depositAt=d.depositAt||TODAY; else if(stv!=="paid" || !d.split) d.depositAt="";
+    var _pd=function(id){ var v=fv(id); return /^\d{4}-\d{2}-\d{2}$/.test(v)&&v<=TODAY?v:TODAY; };
     if(d.split && document.getElementById("d-pay1")){ var _p1=document.getElementById("d-pay1").checked, _p2=document.getElementById("d-pay2").checked;
-      d.status=_p2?"paid":"unpaid"; d.depositAt=(_p1||_p2)?(d.depositAt||TODAY):""; }
-    d.terms=termsFor(d.terms,d.split);
+      d.status=_p2?"paid":"unpaid"; d.depositAt=(_p1||_p2)?_pd("d-pay1d"):""; }
+    d.terms=termsFor(d.terms,d.split,d.depFix,itemsTotal(d).total);
     d.waiveLate=fv("d-waive")==="1";
-    if(d.status==="paid" && !wasPaid){ d.paidAt=TODAY; d.lateFeeCharged=lateFeeOn(d,TODAY); } if(d.status!=="paid"){ d.paidAt=""; d.lateFeeCharged=0; }
+    if(d.status==="paid"){ var _pa=d.split?_pd("d-pay2d"):(document.getElementById("d-paidon")?_pd("d-paidon"):(d.paidAt||TODAY)); if(!wasPaid || _pa!==d.paidAt){ d.paidAt=_pa; d.lateFeeCharged=lateFeeOn(d,_pa); }
+      if(d.split && d.depositAt>d.paidAt) d.depositAt=d.paidAt; } if(d.status!=="paid"){ d.paidAt=""; d.lateFeeCharged=0; }
     if(!id){ S.invoices.push(d); bumpNumber("invoice",number); }
   }
   form.dataset.id=d.id;
@@ -3947,7 +3962,7 @@ A.delInvoice=function(el){ confirmDelete("this invoice",function(){ S.invoices=S
 A.remindInv=function(el){ var i=S.invoices.find(function(x){ return x.id===el.dataset.id; }), c=invClient(i);
   if(partPaid(i)){ openLink(waLink(c.phone,"Hi "+first(i.toPerson||c.contact)+", the work for invoice "+i.number+" is done, so the remaining "+money(invOwed(i))+" is now due. Thank you! – One Way Media")); toast("Opened WhatsApp"); return; }
   var sp=splitPct(i)&&i.status!=="paid";
-  openLink(waLink(c.phone,"Hi "+first(i.toPerson||c.contact)+", a reminder that "+(sp?"the upfront payment ("+splitPct(i)+"%) for invoice ":"invoice ")+i.number+" was due on "+fmtDY(i.due)+". "+(lateFee(i)?"A "+money0(lateFee(i))+" late payment fee has been added, so the amount due is now "+money(amtDueNow(i))+".":"The amount due is "+money(amtDueNow(i))+(S.settings.lateFee&&!i.waiveLate?". Please note a "+money0(S.settings.lateFee)+" late fee applies from "+fmtDY(lateFrom(i)):"")+".")+" Thank you! – One Way Media")); toast("Opened WhatsApp"); };
+  openLink(waLink(c.phone,"Hi "+first(i.toPerson||c.contact)+", a reminder that "+(sp?"the upfront payment ("+(+i.depFix>0?money(depAmt(i)):splitPct(i)+"%")+") for invoice ":"invoice ")+i.number+" was due on "+fmtDY(i.due)+". "+(lateFee(i)?"A "+money0(lateFee(i))+" late payment fee has been added, so the amount due is now "+money(amtDueNow(i))+".":"The amount due is "+money(amtDueNow(i))+(S.settings.lateFee&&!i.waiveLate?". Please note a "+money0(S.settings.lateFee)+" late fee applies from "+fmtDY(lateFrom(i)):"")+".")+" Thank you! – One Way Media")); toast("Opened WhatsApp"); };
 A.genMonthly=function(){
   var s=S.settings, made=0;
   S.clients.filter(function(c){ return c.status==="active" && !c.once && +c.fee>0 && invoiceDueNow(c) && !S.invoices.some(function(i){ return i.clientId===c.id && i.month===YM; }); }).forEach(function(c){
@@ -4061,8 +4076,9 @@ document.addEventListener("change",function(ev){
   else if(AF && el.id==="afPeriod"){ AF.next=+el.value; afRender(); }
   else if(AF && el.id==="af-time"){ AF.time=el.value||AF.time; afRender(); }
   else if(AF && el.classList && el.classList.contains("af-on")){ var fm=el.value; AF.off=AF.off.filter(function(x){ return x!==fm; }); if(!el.checked) AF.off.push(fm); afRender(); }
-  else if(el.id==="d-pay2"){ if(el.checked){ var q1=document.getElementById("d-pay1"); if(q1) q1.checked=true; } }
-  else if(el.id==="d-pay1"){ if(!el.checked){ var q2=document.getElementById("d-pay2"); if(q2) q2.checked=false; } }
+  else if(el.id==="d-pay2"){ if(el.checked){ var q1=document.getElementById("d-pay1"); if(q1) q1.checked=true; } payDates(); }
+  else if(el.id==="d-pay1"){ if(!el.checked){ var q2=document.getElementById("d-pay2"); if(q2) q2.checked=false; } payDates(); }
+  else if(el.id==="d-status"){ var pw=document.getElementById("paidOnW"); if(pw) pw.hidden=el.value!=="paid"; }
   else if(el.id==="e-fmt"){ var fh=document.getElementById("e-fmt-hint"); if(fh) fh.textContent=FMT_HINT[el.value]||""; var cw=document.getElementById("e-cover-wrap"); if(cw) cw.hidden=el.value!=="Reel"; }
   else if(el.dataset.act==="pjCover"){ var f0=el.files[0]; if(f0) shrinkImage(f0,1200,"image/jpeg",function(url){ PJ.cover=url; var pv=document.getElementById("pj-cover-pv"); pv.src=url; pv.hidden=false; }); }
   else if(el.dataset.act==="pjGallery"){ Array.prototype.forEach.call(el.files,function(f){ shrinkImage(f,1000,"image/jpeg",function(url){ PJ.gallery.push({type:"img",src:url}); renderPjGallery(); }); }); el.value=""; }
@@ -4070,7 +4086,7 @@ document.addEventListener("change",function(ev){
   else if(el.dataset.act==="webImg"){ var file=el.files[0]; if(!file) return; var tid=el.dataset.target, logo=el.dataset.kind==="logos" && tid!=="wi-cover";
     shrinkImage(file, logo?440:(el.dataset.kind==="reels"?720:1000), logo?"image/png":"image/jpeg", function(url){ document.getElementById(tid).value=url; var pv=document.getElementById(tid+"-pv"); pv.src=url; pv.hidden=false; }); }
   else if(el.id==="e-type"){ document.querySelectorAll("#modalRoot .post-only").forEach(function(x){ x.hidden=el.value==="shoot"; }); document.querySelectorAll("#modalRoot .shoot-only").forEach(function(x){ x.hidden=el.value!=="shoot"; }); }
-  else if(el.id==="d-split"){ termsLive(); var on=el.value==="1"; ["splitPctF","splitCalc","payParts"].forEach(function(x){ var n=document.getElementById(x); if(n) n.hidden=!on; }); var sf=document.getElementById("statusF"); if(sf){ sf.hidden=on; if(on){ var sv=fv("d-status"); var c1=document.getElementById("d-pay1"), c2=document.getElementById("d-pay2"); if(c1&&c2){ c1.checked=sv==="paid"||sv==="deposit"; c2.checked=sv==="paid"; } } } var o=document.querySelector('#d-status option[value="deposit"]'); if(o){ o.hidden=!on; o.disabled=!on; if(!on && o.selected) document.getElementById("d-status").value="unpaid"; } splitCalcUpd(); }
+  else if(el.id==="d-split"){ termsLive(); var on=el.value==="1"; ["splitPctF","splitAmtF","splitCalc","payParts"].forEach(function(x){ var n=document.getElementById(x); if(n) n.hidden=!on; }); var sf=document.getElementById("statusF"); if(sf){ sf.hidden=on; if(on){ var sv=fv("d-status"); var c1=document.getElementById("d-pay1"), c2=document.getElementById("d-pay2"); if(c1&&c2){ c1.checked=sv==="paid"||sv==="deposit"; c2.checked=sv==="paid"; } } } var o=document.querySelector('#d-status option[value="deposit"]'); if(o){ o.hidden=!on; o.disabled=!on; if(!on && o.selected) document.getElementById("d-status").value="unpaid"; } splitCalcUpd(); }
   else if(el.dataset.act==="importData"){ var file=el.files[0]; if(!file) return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); if(!d||d.v!==2||!d.settings) throw 0; d.noDemo1=1; S=d; save(); location.reload(); }catch(e){ toast("That file isn't a dashboard backup."); } }; r.readAsText(file); }
   else if(el.id==="d-client"){ var oth=el.value==="__other", ot=document.getElementById("otherTo"), hint=document.getElementById("billTo");
     if(ot) ot.hidden=!oth; if(hint) hint.hidden=oth;
