@@ -2,14 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="owm-build" content="1796748907">
-<script>(function(){var B="1796748907",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
+<meta name="owm-build" content="1797128296">
+<script>(function(){var B="1797128296",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>One Way Media</title>
 <script>if(/^https?:$/.test(location.protocol)&&"https://ujhxnoamophssjykbcbi.supabase.co".indexOf(".supabase.co")>0){document.documentElement.className+=" owm-wait";setTimeout(function(){document.documentElement.className=document.documentElement.className.replace(/\s*owm-wait/g,"")},3000);}</script>
 <style>html.owm-wait body{visibility:hidden}</style>
 <meta name="description" content="One Way Media is a marketing agency in Beirut, Lebanon. We film and edit your videos, plan and post your content, and run your Meta and Google ads. Studio in Chiyah.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0A2A55">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Way Media">
+<meta property="og:title" content="One Way Media · Content and ads that bring you more customers">
+<meta property="og:description" content="Filming, editing, content planning and Meta and Google ads, with one team in Beirut. Ask for a quote built around your business.">
+<meta property="og:url" content="https://ahmadhajj364.github.io/one-way-media/">
+<meta property="og:image" content="https://ahmadhajj364.github.io/one-way-media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
@@ -329,7 +341,7 @@ form{display:grid;gap:22px}
 .field{display:grid;gap:8px}
 .field label,.legend{font-size:15px;font-weight:600}
 .req{color:var(--green-d)}
-input[type=text],select,textarea{width:100%;height:52px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:0 16px;font:inherit;font-size:16px;color:var(--ink)}
+input[type=text],input[type=tel],select,textarea{width:100%;height:52px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:0 16px;font:inherit;font-size:16px;color:var(--ink)}
 textarea{height:auto;min-height:130px;padding:14px 16px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(10,42,85,.1)}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:12px;min-width:0}
@@ -638,7 +650,7 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
         <div class="field"><label for="q-biz"><span data-i18n="q_biz">Business name</span> <span class="req">*</span></label><input type="text" id="q-biz" autocomplete="organization"></div>
       </div>
       <div class="row2">
-        <div class="field"><label for="q-phone"><span data-i18n="q_phone">WhatsApp number</span> <span class="req">*</span></label><input type="tel" id="q-phone" autocomplete="tel" inputmode="tel" placeholder="+961 …" dir="ltr"></div>
+        <div class="field"><label for="q-phone"><span data-i18n="q_phone">WhatsApp number</span> <span class="req">*</span></label><input type="tel" type="tel" id="q-phone" autocomplete="tel" inputmode="tel" placeholder="+961 …" dir="ltr"></div>
         <div class="field"><label for="q-industry"><span data-i18n="q_ind">Industry</span> <span class="req">*</span></label>
           <select id="q-industry">
             <option value="" data-i18n="q_choose">Choose one</option>
