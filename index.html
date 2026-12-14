@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="owm-build" content="1797128296">
-<script>(function(){var B="1797128296",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
+<meta name="owm-build" content="1797264623">
+<script>(function(){var B="1797264623",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>One Way Media</title>
@@ -644,13 +644,13 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
     </div>
   </div>
   <div data-sec="quote-form" class="wrap quote">
-    <form id="quoteForm" novalidate>
+    <form id="quoteForm" novalidate><div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="q-web">Leave this empty</label><input type="text" id="q-web" tabindex="-1" autocomplete="off"></div>
       <div class="row2">
-        <div class="field"><label for="q-name"><span data-i18n="q_name">Your name</span> <span class="req">*</span></label><input type="text" id="q-name" autocomplete="name"></div>
-        <div class="field"><label for="q-biz"><span data-i18n="q_biz">Business name</span> <span class="req">*</span></label><input type="text" id="q-biz" autocomplete="organization"></div>
+        <div class="field"><label for="q-name"><span data-i18n="q_name">Your name</span> <span class="req">*</span></label><input type="text" id="q-name" autocomplete="name" maxlength="80"></div>
+        <div class="field"><label for="q-biz"><span data-i18n="q_biz">Business name</span> <span class="req">*</span></label><input type="text" id="q-biz" autocomplete="organization" maxlength="100"></div>
       </div>
       <div class="row2">
-        <div class="field"><label for="q-phone"><span data-i18n="q_phone">WhatsApp number</span> <span class="req">*</span></label><input type="tel" type="tel" id="q-phone" autocomplete="tel" inputmode="tel" placeholder="+961 …" dir="ltr"></div>
+        <div class="field"><label for="q-phone"><span data-i18n="q_phone">WhatsApp number</span> <span class="req">*</span></label><input type="tel" id="q-phone" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="+961 …" dir="ltr"></div>
         <div class="field"><label for="q-industry"><span data-i18n="q_ind">Industry</span> <span class="req">*</span></label>
           <select id="q-industry">
             <option value="" data-i18n="q_choose">Choose one</option>
@@ -683,7 +683,7 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
         </div>
       </fieldset>
       <div class="row2">
-        <div class="field"><label for="q-ig" data-i18n="q_ig">Instagram handle</label><input type="text" id="q-ig" placeholder="@yourbrand" dir="ltr"></div>
+        <div class="field"><label for="q-ig" data-i18n="q_ig">Instagram handle</label><input type="text" id="q-ig" placeholder="@yourbrand" dir="ltr" maxlength="60"></div>
         <div class="field"><label for="q-when" data-i18n="q_when">When do you want to start?</label>
         <select id="q-when">
           <option value="" data-i18n="q_choose">Choose one</option>
@@ -692,7 +692,7 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
           <option value="w3" data-i18n="w_later">In 1 to 3 months</option>
         </select></div>
       </div>
-      <div class="field"><label for="q-msg" data-i18n="q_msg">Tell us more (optional)</label><textarea id="q-msg" data-i18n-ph="q_msg_ph" placeholder="What are you selling, and what would you like to improve?"></textarea></div>
+      <div class="field"><label for="q-msg" data-i18n="q_msg">Tell us more (optional)</label><textarea id="q-msg" maxlength="1500" data-i18n-ph="q_msg_ph" placeholder="What are you selling, and what would you like to improve?"></textarea></div>
       <p class="err" id="formErr" hidden></p>
       <div class="form-foot">
         <button class="btn btn-green" type="submit" id="qSend"><span data-i18n="q_send">Send my request</span></button>
@@ -1654,8 +1654,12 @@ document.getElementById("copyMsg").addEventListener("click", function(){ copyTex
   var post=function(table,row){ return fetch(U+"/rest/v1/"+table,{method:"POST",keepalive:true,headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)}); };
   var ev=function(type){ if(!on||owner) return; post("site_events",{type:type,visitor:vis,session:ses,source:src,ref_host:(rh||"").slice(0,120),campaign:(q.utm_campaign||"").slice(0,120),page:(location.hash||"#home").slice(0,60),device:dev}).catch(function(){}); };
   window.OWM_T={
-    request:function(r){ if(!on) return Promise.reject(); r.source=src; r.visitor=vis;
-      return post("quote_requests",r).then(function(x){ if(!x.ok) throw 0; ev("quote"); return true; }); }
+    request:function(r){ if(!on) return Promise.reject();
+      var hp=document.getElementById("q-web"); if(hp&&hp.value) return Promise.resolve(true);
+      var lastQ=+store(localStorage,"owm-lastq")||0; if(Date.now()-lastQ<60000) return Promise.resolve(true);
+      Object.keys(r).forEach(function(k){ if(typeof r[k]==="string") r[k]=r[k].slice(0,1500); });
+      r.source=src; r.visitor=vis;
+      return post("quote_requests",r).then(function(x){ if(x.ok) store(localStorage,"owm-lastq",String(Date.now())); return x; }).then(function(x){ if(!x.ok) throw 0; ev("quote"); return true; }); }
   };
   if(first) ev("visit");
   /* still here? tells the dashboard who is on the site right now */
