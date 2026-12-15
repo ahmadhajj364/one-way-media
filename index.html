@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="owm-build" content="1797264623">
-<script>(function(){var B="1797264623",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
+<meta name="owm-build" content="1797294814">
+<script>(function(){var B="1797294814",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>One Way Media</title>
@@ -730,14 +730,14 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
     </div>
   </div>
   <div class="wrap legal">
-    <p class="legal-date">Last updated: 13/11/2026</p>
+    <p class="legal-date">Last updated: 15/12/2026</p>
 
     <h2>Who we are</h2>
     <p>One Way Media is a marketing agency based in Chiyah, Beirut, Lebanon. In this policy, "we" and "us" mean One Way Media. You can reach us any time on WhatsApp at <a class="wa-link" href="https://wa.me/96181576289" target="_blank" rel="noopener"><bdi dir="ltr" class="waText">+961 81 576 289</bdi></a>.</p>
 
     <h2>What we collect</h2>
     <p><b>When you ask for a quote.</b> The details you type into the quote form: your name, business name, phone number, type of business, the services you are interested in, your budget, your Instagram handle, when you would like to start and your message. We also note how you found us (for example Instagram or Google).</p>
-    <p><b>When you visit the website.</b> Simple visit statistics: the page you landed on, whether you came from Meta (Facebook or Instagram), Google, another website or a direct link, any campaign name in the link, and whether you are on a phone or a computer. To count visitors without counting the same person twice, your browser keeps a random ID that has nothing to do with your name or details. We do not use advertising cookies or tracking pixels on this website.</p>
+    <p><b>When you visit the website.</b> Simple visit statistics: the page you landed on, whether you came from Meta (Facebook or Instagram), Google, another website or a direct link, any campaign name in the link, and whether you are on a phone or a computer. To count visitors without counting the same person twice, your browser keeps a random ID that has nothing to do with your name or details. When we advertise on Facebook and Instagram, we also use the Meta Pixel on this website. It tells Meta when someone visits a page, asks for a quote or taps WhatsApp, so we can measure and improve our ads. Meta may use cookies for this under its own privacy policy, and you can manage it in your Facebook or Instagram ad settings.</p>
     <p><b>When you message us on WhatsApp.</b> Your messages and phone number reach us through WhatsApp, which is run by Meta under its own privacy policy.</p>
 
     <h2>Why we use it</h2>
@@ -1501,6 +1501,10 @@ function renderContent(){
   var fb=String(C.facebook||"").trim(), fbu=!fb?"":(/^https?:\/\//i.test(fb)?fb:(/facebook\.com/i.test(fb)?"https://"+fb.replace(/^\/+/,""):"https://facebook.com/"+fb.replace(/^@/,"")));
   document.querySelectorAll(".fbLink").forEach(function(e){ e.href = fbu||"#"; e.classList.toggle("off",!fbu); });
   var mp=String(C.maps||"").trim(); if(mp){ if(!/^https?:\/\//i.test(mp)) mp="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(mp); document.querySelectorAll(".mapLink").forEach(function(e){ e.href=mp; }); }
+  var px=String(C.pixel||"").replace(/\D/g,""), pxOwner=false; try{ pxOwner=!!localStorage.getItem("owm-auth")||/[?&]notrack\b/.test(location.search); }catch(e){}
+  if(px.length>=8 && px.length<=20 && !window.__owmPx && !pxOwner){ window.__owmPx=px;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init",px); fbq("track","PageView"); }
   document.querySelectorAll(".ttHandle").forEach(function(e){ e.textContent = "@"+tt; });
   document.querySelectorAll(".ttLink").forEach(function(e){ e.href = "https://www.tiktok.com/@"+tt; });
   document.querySelectorAll(".emailText").forEach(function(e){ e.textContent = C.email; });
@@ -1659,14 +1663,14 @@ document.getElementById("copyMsg").addEventListener("click", function(){ copyTex
       var lastQ=+store(localStorage,"owm-lastq")||0; if(Date.now()-lastQ<60000) return Promise.resolve(true);
       Object.keys(r).forEach(function(k){ if(typeof r[k]==="string") r[k]=r[k].slice(0,1500); });
       r.source=src; r.visitor=vis;
-      return post("quote_requests",r).then(function(x){ if(x.ok) store(localStorage,"owm-lastq",String(Date.now())); return x; }).then(function(x){ if(!x.ok) throw 0; ev("quote"); return true; }); }
+      return post("quote_requests",r).then(function(x){ if(x.ok){ store(localStorage,"owm-lastq",String(Date.now())); try{ if(window.fbq) fbq("track","Lead"); }catch(e){} } return x; }).then(function(x){ if(!x.ok) throw 0; ev("quote"); return true; }); }
   };
   if(first) ev("visit");
   /* still here? tells the dashboard who is on the site right now */
   setInterval(function(){ if(!document.hidden) ev("ping"); },15000);
   document.addEventListener("visibilitychange",function(){ if(!document.hidden) ev("ping"); });
-  window.addEventListener("hashchange",function(){ ev("ping"); });
-  document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]'); if(a) ev("wa_click"); },true);
+  window.addEventListener("hashchange",function(){ ev("ping"); try{ if(window.fbq) fbq("track","PageView"); }catch(e){} });
+  document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]'); if(a){ ev("wa_click"); try{ if(window.fbq) fbq("track","Contact"); }catch(e){} } },true);
 })();
 (function(){
   var U="https://ujhxnoamophssjykbcbi.supabase.co", K="sb_publishable_-WKi459DFcn8O9tvrAepiA_1z9dawIM", d=document.documentElement, started=false;
