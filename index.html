@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="owm-build" content="1797387487">
-<script>(function(){var B="1797387487",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
+<meta name="owm-build" content="1797387969">
+<script>(function(){var B="1797387969",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>One Way Media</title>
@@ -84,6 +84,19 @@ html:not(.xmas-on) .xmas-only{display:none!important}
 @media (prefers-reduced-motion:reduce){.xmas-lights::before,.xmas-lights::after{animation:none}}
 header.site .brand{position:relative}
 .xmas-hat{position:absolute;left:-9px;top:-15px;width:30px;height:auto;transform:rotate(-16deg);pointer-events:none}
+
+/* ---------- offers as wrapped gifts (ribbon + bow) ---------- */
+.xo-grid{padding-top:44px;row-gap:64px}
+.xo-card{padding-top:calc(clamp(26px,3.5vw,38px) + 26px)}
+.xo-card{background-color:#fff;background-image:radial-gradient(rgba(214,40,57,.07) 1.6px,transparent 1.8px),radial-gradient(rgba(29,154,104,.07) 1.6px,transparent 1.8px);background-size:26px 26px;background-position:0 0,13px 13px}
+.xo-card::before{content:"";position:absolute;left:-1px;right:-1px;top:16px;height:16px;background:linear-gradient(180deg,#E0344A,#B81D2E);box-shadow:0 2px 6px rgba(158,20,39,.18)}
+.xo-card.pro::before{left:-2px;right:-2px}
+.xo-card::after{content:"";position:absolute;left:50%;top:-1px;width:16px;height:33px;margin-left:-8px;background:linear-gradient(90deg,#E0344A,#B81D2E)}
+.xo-card.pro::after{top:-2px;height:34px}
+.xo-bow{position:absolute;left:50%;top:-46px;width:112px;height:auto;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 3px 4px rgba(120,10,25,.25))}
+.xo-badge{z-index:3;top:-13px}
+.xo-card .xo-tag{position:absolute;top:44px;inset-inline-end:22px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:6px;background:#FFF3F4;color:#A3162A;font-size:12.5px;font-weight:700;border:1px dashed rgba(196,34,54,.45)}
+.xo-card .xo-tag svg{width:13px;height:13px}
 </style>
 <meta name="description" content="One Way Media is a marketing agency in Beirut, Lebanon. We film and edit your videos, plan and post your content, and run your Meta and Google ads. Studio in Chiyah.">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -733,6 +746,7 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
     <div class="wrap">
       <div class="xo-grid">
         <article class="xo-card">
+          <svg class="xo-bow" viewBox="0 0 96 52" aria-hidden="true"><path d="M48 30 C36 10 14 2 9 12 C4 22 22 32 48 30 Z" fill="#D62839"/><path d="M48 30 C60 10 82 2 87 12 C92 22 74 32 48 30 Z" fill="#D62839"/><path d="M48 30 C38 16 20 9 15 14" fill="none" stroke="#9E1427" stroke-width="2" stroke-linecap="round"/><path d="M48 30 C58 16 76 9 81 14" fill="none" stroke="#9E1427" stroke-width="2" stroke-linecap="round"/><path d="M44 32 L32 50 L39 48 L42 52 L47 34 Z" fill="#B81D2E"/><path d="M52 32 L64 50 L57 48 L54 52 L49 34 Z" fill="#B81D2E"/><rect x="40" y="22" width="16" height="14" rx="5" fill="#E23B4E"/><rect x="43" y="25" width="5" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/></svg><span class="xo-tag"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>Christmas gift</span>
           <p class="xo-name">Starter</p>
           <p class="xo-price">$199</p>
           <div class="xo-big"><div><b>6</b><span>Reels</span></div><div><b>4</b><span>Posts</span></div></div>
@@ -740,6 +754,7 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
           <button type="button" class="btn btn-ink xo-book" data-pkg="starter"><svg aria-hidden="true"><use href="#ico-wa"/></svg><span>Book on WhatsApp</span></button>
         </article>
         <article class="xo-card pro">
+          <svg class="xo-bow" viewBox="0 0 96 52" aria-hidden="true"><path d="M48 30 C36 10 14 2 9 12 C4 22 22 32 48 30 Z" fill="#D62839"/><path d="M48 30 C60 10 82 2 87 12 C92 22 74 32 48 30 Z" fill="#D62839"/><path d="M48 30 C38 16 20 9 15 14" fill="none" stroke="#9E1427" stroke-width="2" stroke-linecap="round"/><path d="M48 30 C58 16 76 9 81 14" fill="none" stroke="#9E1427" stroke-width="2" stroke-linecap="round"/><path d="M44 32 L32 50 L39 48 L42 52 L47 34 Z" fill="#B81D2E"/><path d="M52 32 L64 50 L57 48 L54 52 L49 34 Z" fill="#B81D2E"/><rect x="40" y="22" width="16" height="14" rx="5" fill="#E23B4E"/><rect x="43" y="25" width="5" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/></svg><span class="xo-tag"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>Christmas gift</span>
           <span class="xo-badge">Best value</span>
           <p class="xo-name">Pro</p>
           <p class="xo-price">$299</p>
