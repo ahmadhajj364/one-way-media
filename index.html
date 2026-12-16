@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="owm-build" content="1797387075">
-<script>(function(){var B="1797387075",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
+<meta name="owm-build" content="1797387487">
+<script>(function(){var B="1797387487",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>One Way Media</title>
@@ -74,6 +74,16 @@ html:not(.xmas-on) .xmas-only{display:none!important}
 .xo-dlg .xd-err{margin:0;color:#B3122E;font-size:14px;font-weight:600}
 .xo-dlg .xd-go{width:100%;margin-top:4px}
 .xo-dlg .xd-note{margin:0;font-size:13px;color:var(--slate);text-align:center}
+
+/* ---------- Christmas: string of lights under the header + Santa hat on the logo ---------- */
+.xmas-lights{position:absolute;left:0;right:0;bottom:-15px;height:18px;pointer-events:none;z-index:2}
+.xmas-lights::before,.xmas-lights::after{content:"";position:absolute;inset:0;background-repeat:repeat-x;background-position:-6px 0}
+.xmas-lights::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='18'><path d='M0 5 Q20 10 40 5 T80 5 T120 5 T160 5' fill='none' stroke='%23324E74' stroke-width='1.3'/><rect x='18.4' y='6.2' width='3.2' height='2.4' rx='.6' fill='%23506A8C'/><ellipse cx='20' cy='11.6' rx='2.9' ry='3.9' fill='%23E23B4E'/><ellipse cx='19.2' cy='10.6' rx='.8' ry='1.2' fill='%23FFFFFF' fill-opacity='.55'/><rect x='98.4' y='6.2' width='3.2' height='2.4' rx='.6' fill='%23506A8C'/><ellipse cx='100' cy='11.6' rx='2.9' ry='3.9' fill='%23F5C542'/><ellipse cx='99.2' cy='10.6' rx='.8' ry='1.2' fill='%23FFFFFF' fill-opacity='.55'/></svg>");animation:owm-twinkle 2.4s ease-in-out infinite}
+.xmas-lights::after{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='18'><rect x='58.4' y='6.2' width='3.2' height='2.4' rx='.6' fill='%23506A8C'/><ellipse cx='60' cy='11.6' rx='2.9' ry='3.9' fill='%2334C27F'/><ellipse cx='59.2' cy='10.6' rx='.8' ry='1.2' fill='%23FFFFFF' fill-opacity='.55'/><rect x='138.4' y='6.2' width='3.2' height='2.4' rx='.6' fill='%23506A8C'/><ellipse cx='140' cy='11.6' rx='2.9' ry='3.9' fill='%23E9F1FF'/><ellipse cx='139.2' cy='10.6' rx='.8' ry='1.2' fill='%23FFFFFF' fill-opacity='.55'/></svg>");animation:owm-twinkle 2.4s ease-in-out -1.2s infinite}
+@keyframes owm-twinkle{0%,100%{opacity:1;filter:drop-shadow(0 0 3px rgba(255,220,150,.55))}50%{opacity:.5;filter:none}}
+@media (prefers-reduced-motion:reduce){.xmas-lights::before,.xmas-lights::after{animation:none}}
+header.site .brand{position:relative}
+.xmas-hat{position:absolute;left:-9px;top:-15px;width:30px;height:auto;transform:rotate(-16deg);pointer-events:none}
 </style>
 <meta name="description" content="One Way Media is a marketing agency in Beirut, Lebanon. We film and edit your videos, plan and post your content, and run your Meta and Google ads. Studio in Chiyah.">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -506,7 +516,8 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
   <a class="xmas-bar xmas-only" href="#offers"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M4.2 6.5l15.6 9M4.2 17.5l15.6-9M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2"/></svg><span><span class="xb-long">Christmas offer: content packages </span>from $199 · <span class="xb-left" id="xbLeft"></span></span><span class="xb-cta">See offers →</span></a>
   <div class="wrap bar">
     <a href="#home" class="brand" aria-label="One Way Media home">
-      <svg viewBox="280 590 1440 680" aria-hidden="true"><use href="#ow-body" class="f-paper"/><use href="#ow-ribbon" class="f-green"/></svg>
+      
+      <svg class="xmas-hat xmas-only" viewBox="0 0 40 34" aria-hidden="true"><path d="M5 26 C8 14 16 5 27 4 C33 4 36 9 35 15 C33 12 30 11 28 13 C24 17 23 22 24 26 Z" fill="#D62839"/><path d="M27 4 C31 4 34 7 35 12" fill="none" stroke="#A3162A" stroke-width="1.2"/><rect x="2" y="24" width="27" height="8" rx="4" fill="#FFFFFF"/><circle cx="35.5" cy="16" r="4" fill="#FFFFFF"/></svg><svg viewBox="280 590 1440 680" aria-hidden="true"><use href="#ow-body" class="f-paper"/><use href="#ow-ribbon" class="f-green"/></svg>
       <span class="wordmark" lang="en">ONE WAY MEDIA</span>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
@@ -521,6 +532,7 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
     </div>
   </div>
+  <div class="xmas-lights xmas-only" aria-hidden="true"></div>
 </header>
 
 <main id="main">
