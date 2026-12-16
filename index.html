@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="owm-build" content="1797386508">
-<script>(function(){var B="1797386508",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
+<meta name="owm-build" content="1797387075">
+<script>(function(){var B="1797387075",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>One Way Media</title>
@@ -52,6 +52,28 @@ html:not(.xmas-on) .xmas-only{display:none!important}
 .xo-card .btn{width:100%;margin-top:auto}
 .xo-fine{max-width:960px;margin:22px auto 0;font-size:14px;color:var(--slate);text-align:center}
 .xo-ask{text-align:center;margin-top:28px}
+
+.xo-dlg{width:min(540px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:0;border:0;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(4,16,36,.35)}
+.xo-dlg::backdrop{background:rgba(8,31,64,.62)}
+.xo-dlg form{display:grid;gap:14px;padding:clamp(22px,4vw,32px)}
+.xo-dlg .xd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.xo-dlg h2{margin:0;font-size:clamp(22px,3vw,26px);line-height:1.2;letter-spacing:-.02em}
+.xo-dlg .xd-sub{margin:-4px 0 4px;color:var(--slate);font-size:15px}
+.xo-dlg .xd-x{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--fog);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.xo-dlg .xd-pk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xo-dlg .xd-pk label{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:700}
+.xo-dlg .xd-pk label span{font-weight:500;font-size:14px;color:var(--slate)}
+.xo-dlg .xd-pk input{position:absolute;opacity:0;pointer-events:none}
+.xo-dlg .xd-pk label:has(input:checked){border-color:#C42236;box-shadow:0 0 0 3px rgba(196,34,54,.12)}
+.xo-dlg .xd-pk label:has(input:focus-visible){outline:2px solid var(--navy);outline-offset:2px}
+.xo-dlg .field label{font-size:14px}
+.xo-dlg .field input{height:48px}
+.xo-dlg textarea{height:auto;min-height:78px;padding:12px 16px;resize:vertical}
+.xo-dlg .xd-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.xo-dlg .xd-row{grid-template-columns:1fr}}
+.xo-dlg .xd-err{margin:0;color:#B3122E;font-size:14px;font-weight:600}
+.xo-dlg .xd-go{width:100%;margin-top:4px}
+.xo-dlg .xd-note{margin:0;font-size:13px;color:var(--slate);text-align:center}
 </style>
 <meta name="description" content="One Way Media is a marketing agency in Beirut, Lebanon. We film and edit your videos, plan and post your content, and run your Meta and Google ads. Studio in Chiyah.">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -703,7 +725,7 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
           <p class="xo-price">$199</p>
           <div class="xo-big"><div><b>6</b><span>Reels</span></div><div><b>4</b><span>Posts</span></div></div>
           <ul class="xo-inc"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Content creation: ideas and scripts</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Shooting by our team</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Professional editing</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Posting on Instagram and Facebook</span></li></ul>
-          <a class="btn btn-ink wa-link xo-book" href="https://wa.me/96181576289?text=Hi%20One%20Way%20Media%2C%20I%27d%20like%20to%20book%20the%20Christmas%20Starter%20offer%20(%24199%3A%206%20reels%20%2B%204%20posts)." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ico-wa"/></svg><span>Book on WhatsApp</span></a>
+          <button type="button" class="btn btn-ink xo-book" data-pkg="starter"><svg aria-hidden="true"><use href="#ico-wa"/></svg><span>Book on WhatsApp</span></button>
         </article>
         <article class="xo-card pro">
           <span class="xo-badge">Best value</span>
@@ -711,13 +733,31 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
           <p class="xo-price">$299</p>
           <div class="xo-big"><div><b>10</b><span>Reels</span></div><div><b>6</b><span>Posts</span></div></div>
           <ul class="xo-inc"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Content creation: ideas and scripts</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Shooting by our team</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Professional editing</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Posting on Instagram and Facebook</span></li></ul>
-          <a class="btn btn-green wa-link xo-book" href="https://wa.me/96181576289?text=Hi%20One%20Way%20Media%2C%20I%27d%20like%20to%20book%20the%20Christmas%20Pro%20offer%20(%24299%3A%2010%20reels%20%2B%206%20posts)." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ico-wa"/></svg><span>Book on WhatsApp</span></a>
+          <button type="button" class="btn btn-green xo-book" data-pkg="pro"><svg aria-hidden="true"><use href="#ico-wa"/></svg><span>Book on WhatsApp</span></button>
         </article>
       </div>
       <p class="xo-fine">Ad budget is not included. Book before 31 December to get the Christmas price.</p>
       <p class="xo-ask"><a class="btn btn-ink" href="#quote">Have a question? Ask for a quote</a></p>
     </div>
   </div>
+
+  <dialog class="xo-dlg" id="xoDlg" aria-labelledby="xdTitle">
+    <form id="xoForm" novalidate>
+      <div class="xd-top"><h2 id="xdTitle">Before we chat, tell us a little about your business</h2><button type="button" class="xd-x" id="xdClose" aria-label="Close">×</button></div>
+      <p class="xd-sub">It takes a minute and helps us prepare ideas for you before we reply.</p>
+      <div class="xd-pk" role="radiogroup" aria-label="Package">
+        <label><input type="radio" name="xdPkg" value="starter">Starter · $199<span>6 reels + 4 posts</span></label>
+        <label><input type="radio" name="xdPkg" value="pro">Pro · $299<span>10 reels + 6 posts</span></label>
+      </div>
+      <div class="xd-row"><div class="field"><label for="xf-name">Your name <span aria-hidden="true">*</span></label><input type="text" id="xf-name" maxlength="100" placeholder="e.g. Rayan" required></div><div class="field"><label for="xf-biz">Business name <span aria-hidden="true">*</span></label><input type="text" id="xf-biz" maxlength="100" placeholder="e.g. World of Tools" required></div></div>
+      <div class="field"><label for="xf-sell">What do you sell? <span aria-hidden="true">*</span></label><textarea id="xf-sell" rows="2" maxlength="300" placeholder="e.g. tools and electrical supplies for homes and contractors" required></textarea></div>
+      <div class="xd-row"><div class="field"><label for="xf-loc">Where are you located? <span aria-hidden="true">*</span></label><input type="text" id="xf-loc" maxlength="100" placeholder="e.g. Aramoun" required></div><div class="field"><label for="xf-ig">Instagram page <span style="font-weight:400;color:var(--slate)">(optional)</span></label><input type="text" id="xf-ig" maxlength="100" placeholder="@yourbrand"></div></div>
+      <div class="field"><label for="xf-phone">Your WhatsApp number <span aria-hidden="true">*</span></label><input type="tel" id="xf-phone" maxlength="100" placeholder="e.g. 70 123 456" required></div>
+      <p class="xd-err" id="xdErr" hidden>Please fill in the fields marked with *.</p>
+      <button type="submit" class="btn btn-green xd-go"><svg aria-hidden="true"><use href="#ico-wa"/></svg><span>Continue to WhatsApp</span></button>
+      <p class="xd-note">We'll reply on WhatsApp with the next steps.</p>
+    </form>
+  </dialog>
 </section>
 
 <!-- ================= QUOTE ================= -->
@@ -1616,6 +1656,35 @@ function applyLang(l){
 
 /* ---------- layout from the dashboard (order + hidden sections) ---------- */
 var PAGES = ["home","services","work","quote","privacy","terms"];
+
+/* ---------- Christmas booking: short form, then WhatsApp with the answers ---------- */
+(function(){
+  var dlg=document.getElementById("xoDlg"), form=document.getElementById("xoForm"); if(!dlg||!form) return;
+  var PK={starter:{n:"Starter",p:"$199",d:"6 reels + 4 posts"},pro:{n:"Pro",p:"$299",d:"10 reels + 6 posts"}};
+  var v=function(id){ return (document.getElementById(id).value||"").trim(); };
+  document.querySelectorAll(".xo-book").forEach(function(b){ b.addEventListener("click",function(){
+    var r=form.querySelector('input[name="xdPkg"][value="'+(b.getAttribute("data-pkg")||"pro")+'"]'); if(r) r.checked=true;
+    document.getElementById("xdErr").hidden=true;
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
+    setTimeout(function(){ var f=document.getElementById("xf-name"); if(f) f.focus(); },50);
+  }); });
+  document.getElementById("xdClose").addEventListener("click",function(){ dlg.close(); });
+  dlg.addEventListener("click",function(e){ if(e.target===dlg) dlg.close(); });
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var pr=form.querySelector('input[name="xdPkg"]:checked'), pk=PK[pr?pr.value:"pro"];
+    var name=v("xf-name"), biz=v("xf-biz"), sell=v("xf-sell"), loc=v("xf-loc"), ig=v("xf-ig"), ph=v("xf-phone");
+    var ok=name&&biz&&sell&&loc&&ph.replace(/\D/g,"").length>=6;
+    document.getElementById("xdErr").hidden=!!ok; if(!ok) return;
+    var msg="Hi One Way Media, I'd like to book the Christmas "+pk.n+" offer ("+pk.p+": "+pk.d+").\n\nName: "+name+"\nBusiness: "+biz+"\nWe sell: "+sell+"\nLocation: "+loc+(ig?"\nInstagram: "+ig:"")+"\nMy WhatsApp: "+ph;
+    var url="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+    var w=null; try{ w=window.open(url,"_blank"); if(w) w.opener=null; }catch(_){}
+    try{ if(window.fbq) fbq("track","Contact"); }catch(_){}
+    var T=window.OWM_T; if(T&&T.request){ T.request({name:name,business:biz,phone:ph,industry:"Christmas offer",services:"Christmas "+pk.n+" ("+pk.p+": "+pk.d+")",budget:pk.p,instagram:ig,start:"Christmas offer",message:"Sells: "+sell+"\nLocation: "+loc}).catch(function(){}); }
+    dlg.close(); form.reset();
+    if(!w) location.href=url;
+  });
+})();
 /* ---------- Christmas offer: on until 31 Dec 23:59 Beirut, then hides itself ---------- */
 PAGES.push("offers");
 (function(){
