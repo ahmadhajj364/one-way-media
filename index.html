@@ -2,13 +2,57 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="owm-build" content="1797333057">
-<script>(function(){var B="1797333057",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
+<meta name="owm-build" content="1797386165">
+<script>(function(){var B="1797386165",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>One Way Media</title>
 <script>if(/^https?:$/.test(location.protocol)&&"https://ujhxnoamophssjykbcbi.supabase.co".indexOf(".supabase.co")>0){document.documentElement.className+=" owm-wait";setTimeout(function(){document.documentElement.className=document.documentElement.className.replace(/\s*owm-wait/g,"")},3000);}</script>
-<style>html.owm-wait body{visibility:hidden}</style>
+<style>html.owm-wait body{visibility:hidden}
+/* ---------- Christmas offer (auto-hides after 31 Dec) ---------- */
+html:not(.xmas-on) .xmas-only{display:none!important}
+.xmas-bar{display:flex;align-items:center;justify-content:center;gap:10px;min-height:38px;padding:6px var(--gut);background:var(--navy-3);color:#fff;font-size:14px;font-weight:500;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08);text-align:center;line-height:1.35}
+.xmas-bar:hover .xb-cta{text-decoration:underline}
+.xmas-bar svg{width:15px;height:15px;flex:none;color:var(--mint)}
+.xmas-bar .xb-left{color:var(--mint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.xmas-bar .xb-cta{color:var(--mint);font-weight:600;white-space:nowrap}
+.nav a.nav-xmas{color:#fff}
+.nav a.nav-xmas::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-inline-end:7px;vertical-align:1px}
+@media (max-width:640px){.xmas-bar .xb-long{display:none}.xmas-bar{font-size:13px}}
+.hero,.page-head{position:relative;overflow:hidden}
+.hero>.wrap,.page-head>.wrap{position:relative;z-index:1}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:owm-snow linear infinite}
+@keyframes owm-snow{0%{transform:translate3d(0,-12px,0)}50%{transform:translate3d(14px,50vh,0)}100%{transform:translate3d(-6px,105vh,0)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+.xo-eyebrow{justify-self:start;width:fit-content;display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:6px 14px;border-radius:999px;background:rgba(134,221,182,.14);color:var(--mint);font-size:14px;font-weight:600}
+.xo-eyebrow svg{width:15px;height:15px}
+.xo-count{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:32px;padding:20px 24px;border-radius:var(--r);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);width:fit-content;max-width:100%}
+.xo-count .xc-label{font-size:14px;font-weight:600;color:var(--on-navy);text-transform:uppercase;letter-spacing:.08em}
+.xo-count .xc-units{display:flex;gap:10px}
+.xo-count .xc-u{min-width:72px;padding:10px 8px;border-radius:10px;background:var(--navy-3);text-align:center}
+.xo-count .xc-u b{display:block;font-size:clamp(28px,4vw,40px);line-height:1.05;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.xo-count .xc-u span{font-size:12px;color:var(--on-navy-2);text-transform:uppercase;letter-spacing:.06em}
+.xo-count .xc-ended{font-size:18px;font-weight:700;color:#fff}
+.xo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:960px;margin-inline:auto}
+@media (max-width:760px){.xo-grid{grid-template-columns:1fr}.xo-count .xc-u{min-width:62px}}
+.xo-card{position:relative;display:flex;flex-direction:column;gap:20px;padding:clamp(26px,3.5vw,38px);border:1px solid var(--line);border-radius:18px;background:#fff}
+.xo-card.pro{border:2px solid var(--green);box-shadow:0 18px 44px rgba(10,42,85,.10)}
+.xo-badge{position:absolute;top:-14px;inset-inline-start:28px;padding:5px 14px;border-radius:999px;background:var(--green);color:#fff;font-size:13px;font-weight:700}
+.xo-name{margin:0;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-d)}
+.xo-price{margin:0;font-size:clamp(48px,6vw,64px);line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.xo-price small{font-size:.38em;font-weight:600;color:var(--slate);letter-spacing:0;margin-inline-start:6px}
+.xo-big{display:flex;gap:12px}
+.xo-big div{flex:1;padding:14px;border-radius:12px;background:var(--fog);text-align:center}
+.xo-big b{display:block;font-size:30px;line-height:1.1;font-weight:800;color:var(--navy)}
+.xo-big span{font-size:14px;color:var(--slate)}
+.xo-inc{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.xo-inc li{display:flex;align-items:center;gap:10px;font-size:16px}
+.xo-inc svg{width:20px;height:20px;flex:none;color:var(--green)}
+.xo-card .btn{width:100%;margin-top:auto}
+.xo-fine{max-width:960px;margin:22px auto 0;font-size:14px;color:var(--slate);text-align:center}
+.xo-ask{text-align:center;margin-top:28px}
+</style>
 <meta name="description" content="One Way Media is a marketing agency in Beirut, Lebanon. We film and edit your videos, plan and post your content, and run your Meta and Google ads. Studio in Chiyah.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -437,6 +481,7 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
 </svg>
 
 <header data-sec="site-header" class="site" id="site">
+  <a class="xmas-bar xmas-only" href="#offers"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M4.2 6.5l15.6 9M4.2 17.5l15.6-9M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2"/></svg><span><span class="xb-long">Christmas offer: content packages </span>from $199 · <span class="xb-left" id="xbLeft"></span></span><span class="xb-cta">See offers →</span></a>
   <div class="wrap bar">
     <a href="#home" class="brand" aria-label="One Way Media home">
       <svg viewBox="280 590 1440 680" aria-hidden="true"><use href="#ow-body" class="f-paper"/><use href="#ow-ribbon" class="f-green"/></svg>
@@ -444,6 +489,7 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#home" data-i18n="nav_home">Home</a>
+      <a href="#offers" class="nav-xmas xmas-only">Christmas offers</a>
       <a href="#services" data-i18n="nav_services">Services</a>
       <a href="#work" data-i18n="nav_work" class="needs-work">Portfolio</a>
       <a href="#quote" data-i18n="nav_quote">Get a quote</a>
@@ -633,6 +679,45 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
 <!-- ================= PROJECT (one portfolio item) ================= -->
 <section class="page" data-page="project" hidden>
   <div id="projView"></div>
+</section>
+
+<!-- ================= CHRISTMAS OFFERS ================= -->
+<section class="page" data-page="offers" hidden>
+  <div class="navy page-head">
+    <div class="wrap">
+      <p class="xo-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M4.2 6.5l15.6 9M4.2 17.5l15.6-9M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2"/></svg><span>Christmas offer · until 31 December</span></p>
+      <h1 class="h1">Christmas content packages</h1>
+      <p class="lead">Shooting, editing and posting, all done by one team. Pick the package that fits your business and book before the offer ends.</p>
+      <div class="xo-count" id="xoCount" role="timer" aria-live="off">
+        <span class="xc-label">Offer ends in</span>
+        <div class="xc-units" id="xoUnits"><div class="xc-u"><b id="xcD">00</b><span>Days</span></div><div class="xc-u"><b id="xcH">00</b><span>Hours</span></div><div class="xc-u"><b id="xcM">00</b><span>Minutes</span></div><div class="xc-u"><b id="xcS">00</b><span>Seconds</span></div></div>
+        <span class="xc-ended" id="xoEnded" hidden>This offer has ended.</span>
+      </div>
+    </div>
+  </div>
+  <div class="sec" style="padding-top:clamp(56px,7vw,88px)">
+    <div class="wrap">
+      <div class="xo-grid">
+        <article class="xo-card">
+          <p class="xo-name">Starter</p>
+          <p class="xo-price">$199</p>
+          <div class="xo-big"><div><b>6</b><span>Reels</span></div><div><b>4</b><span>Posts</span></div></div>
+          <ul class="xo-inc"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Shooting by our team</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Professional editing</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Posting on Instagram and Facebook</span></li></ul>
+          <a class="btn btn-ink wa-link xo-book" href="https://wa.me/96181576289?text=Hi%20One%20Way%20Media%2C%20I%27d%20like%20to%20book%20the%20Christmas%20Starter%20offer%20(%24199%3A%206%20reels%20%2B%204%20posts)." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ico-wa"/></svg><span>Book on WhatsApp</span></a>
+        </article>
+        <article class="xo-card pro">
+          <span class="xo-badge">Best value</span>
+          <p class="xo-name">Pro</p>
+          <p class="xo-price">$299</p>
+          <div class="xo-big"><div><b>10</b><span>Reels</span></div><div><b>6</b><span>Posts</span></div></div>
+          <ul class="xo-inc"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Shooting by our team</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Professional editing</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Posting on Instagram and Facebook</span></li></ul>
+          <a class="btn btn-green wa-link xo-book" href="https://wa.me/96181576289?text=Hi%20One%20Way%20Media%2C%20I%27d%20like%20to%20book%20the%20Christmas%20Pro%20offer%20(%24299%3A%2010%20reels%20%2B%206%20posts)." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ico-wa"/></svg><span>Book on WhatsApp</span></a>
+        </article>
+      </div>
+      <p class="xo-fine">Ad budget is not included. Book before 31 December to get the Christmas price.</p>
+      <p class="xo-ask"><a class="btn btn-ink" href="#quote">Have a question? Ask for a quote</a></p>
+    </div>
+  </div>
 </section>
 
 <!-- ================= QUOTE ================= -->
@@ -826,7 +911,7 @@ footer{background:var(--navy-3);color:#fff;padding:clamp(56px,7vw,88px) 0 28px}
       </div>
       <div>
         <h4 data-i18n="foot_pages">Pages</h4>
-        <ul><li><a href="#services" data-i18n="nav_services">Services</a></li><li class="needs-work"><a href="#work" data-i18n="nav_work">Portfolio</a></li><li><a href="#quote" data-i18n="nav_quote">Get a quote</a></li></ul>
+        <ul><li class="xmas-only"><a href="#offers">Christmas offers</a></li><li><a href="#services" data-i18n="nav_services">Services</a></li><li class="needs-work"><a href="#work" data-i18n="nav_work">Portfolio</a></li><li><a href="#quote" data-i18n="nav_quote">Get a quote</a></li></ul>
       </div>
       <div>
         <h4 data-i18n="foot_loc">Location</h4>
@@ -1531,6 +1616,41 @@ function applyLang(l){
 
 /* ---------- layout from the dashboard (order + hidden sections) ---------- */
 var PAGES = ["home","services","work","quote","privacy","terms"];
+/* ---------- Christmas offer: on until 31 Dec 23:59 Beirut, then hides itself ---------- */
+PAGES.push("offers");
+(function(){
+  var END=Date.UTC(2026,11,31,21,59,59), root=document.documentElement;
+  function pad(n){ return (n<10?"0":"")+n; }
+  function tick(){
+    var ms=END-Date.now(), on=ms>0;
+    root.classList.toggle("xmas-on",on);
+    var d=Math.floor(Math.max(ms,0)/864e5), h=Math.floor(Math.max(ms,0)/36e5)%24, m=Math.floor(Math.max(ms,0)/6e4)%60, s=Math.floor(Math.max(ms,0)/1e3)%60;
+    var el=function(id){ return document.getElementById(id); };
+    if(el("xcD")){ el("xcD").textContent=pad(d); el("xcH").textContent=pad(h); el("xcM").textContent=pad(m); el("xcS").textContent=pad(s); }
+    if(el("xoUnits")) el("xoUnits").hidden=!on;
+    if(el("xoEnded")) el("xoEnded").hidden=on;
+    if(el("xbLeft")) el("xbLeft").textContent = d>0 ? d+"d "+pad(h)+"h left" : pad(h)+"h "+pad(m)+"m left";
+    document.querySelectorAll(".xo-book").forEach(function(a){ a.hidden=!on; });
+    return on;
+  }
+  if(tick()){
+    var iv=setInterval(function(){ if(!tick()) clearInterval(iv); },1000);
+    var few=window.matchMedia&&matchMedia("(max-width:640px)").matches;
+    document.querySelectorAll(".hero, .page-head").forEach(function(box){
+      if(box.querySelector(".snow")) return;
+      var sn=document.createElement("div"); sn.className="snow"; sn.setAttribute("aria-hidden","true");
+      for(var i=0;i<(few?14:26);i++){
+        var f=document.createElement("i"), sz=2+Math.random()*3.5, dur=9+Math.random()*9;
+        f.style.left=(Math.random()*100)+"%"; f.style.width=f.style.height=sz.toFixed(1)+"px";
+        f.style.opacity=(0.35+Math.random()*0.45).toFixed(2);
+        f.style.animationDuration=dur.toFixed(1)+"s"; f.style.animationDelay=(-Math.random()*dur).toFixed(1)+"s";
+        sn.appendChild(f);
+      }
+      box.insertBefore(sn, box.firstChild);
+    });
+  }
+})();
+
 var PREVIEW = CONTENT.preview || null;
 (function(){ var Lo=CONTENT.layout||{}, ord=Lo.order||{};
   Object.keys(ord).forEach(function(pg){ var p=document.querySelector('.page[data-page="'+pg+'"]'); if(!p) return;
