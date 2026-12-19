@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="owm-build" content="1797548366">
-<script>(function(){var B="1797548366",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
+<meta name="owm-build" content="1797706409">
+<script>(function(){var B="1797706409",DASH=false;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>One Way Media</title>
@@ -1653,7 +1653,7 @@ function renderContent(){
   var fb=String(C.facebook||"").trim(), fbu=!fb?"":(/^https?:\/\//i.test(fb)?fb:(/facebook\.com/i.test(fb)?"https://"+fb.replace(/^\/+/,""):"https://facebook.com/"+fb.replace(/^@/,"")));
   document.querySelectorAll(".fbLink").forEach(function(e){ e.href = fbu||"#"; e.classList.toggle("off",!fbu); });
   var mp=String(C.maps||"").trim(); if(mp){ if(!/^https?:\/\//i.test(mp)) mp="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(mp); document.querySelectorAll(".mapLink").forEach(function(e){ e.href=mp; }); }
-  var px=String(C.pixel||"").replace(/\D/g,""), pxOwner=false; try{ pxOwner=!!localStorage.getItem("owm-auth")||/[?&]notrack\b/.test(location.search); }catch(e){}
+  var px=String(C.pixel||"").replace(/\D/g,""), pxOwner=false; try{ pxOwner=!!localStorage.getItem("owm-auth")||!!localStorage.getItem("owm-owner")||/[?&](notrack|me)\b/.test(location.search); }catch(e){}
   if(px.length>=8 && px.length<=20 && !window.__owmPx && !pxOwner){ window.__owmPx=px;
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
     fbq("init",px); fbq("track","PageView"); }
@@ -1859,7 +1859,12 @@ document.getElementById("copyMsg").addEventListener("click", function(){ copyTex
   var on=/^https?:$/.test(location.protocol) && /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(U) && !!window.fetch;
   var store=function(o,k,v){ try{ if(v===undefined) return o.getItem(k); o.setItem(k,v); }catch(e){ return null; } };
   var rid=function(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,10); };
-  var owner=!!store(localStorage,"owm-auth") || /[?&]notrack\b/.test(location.search);
+  if(/[?&]me(=|&|$)/.test(location.search)){ var meOff=/[?&]me=off\b/.test(location.search);
+    try{ if(meOff) localStorage.removeItem("owm-owner"); else localStorage.setItem("owm-owner","1"); }catch(e){}
+    setTimeout(function(){ var t=document.createElement("div"); t.setAttribute("role","status"); t.textContent=meOff?"This device will be counted in Visitors again.":"Done: visits from this device won't be counted.";
+      t.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 32px);background:#0A2A55;color:#fff;padding:12px 18px;border-radius:10px;font:600 15px/1.35 system-ui,sans-serif;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:center";
+      document.body.appendChild(t); setTimeout(function(){ t.remove(); },4500); },400); }
+  var owner=!!store(localStorage,"owm-auth") || !!store(localStorage,"owm-owner") || /[?&](notrack|me)\b/.test(location.search);
   var q={}; location.search.replace(/^\?/,"").split("&").forEach(function(p){ var x=p.split("="); if(x[0]) q[decodeURIComponent(x[0]).toLowerCase()]=decodeURIComponent((x[1]||"").replace(/\+/g," ")); });
   var rh=""; try{ rh=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,""):""; }catch(e){} if(rh===location.hostname) rh="";
   var us=(q.utm_source||"").toLowerCase();
