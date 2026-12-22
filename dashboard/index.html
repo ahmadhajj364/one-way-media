@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="owm-build" content="1797952826">
-<script>(function(){var B="1797952826",DASH=true;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
+<meta name="owm-build" content="1797967021">
+<script>(function(){var B="1797967021",DASH=true;function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}function bar(){if(document.getElementById("owm-upd"))return;var d=document.createElement("div");d.id="owm-upd";d.setAttribute("style","position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:#0B2545;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)");d.innerHTML="<span>A new version is ready</span>";var b=document.createElement("button");b.textContent="Refresh";b.setAttribute("style","background:#1F9D55;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer");b.onclick=function(){location.reload();};d.appendChild(b);document.body.appendChild(d);}function chk(first){try{fetch(location.pathname,{cache:"reload"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=/name="owm-build" content="(\d+)"/.exec(t);if(!m||+m[1]<=+B)return;if(first){var last=+ss("owm-upd")||0;if(Date.now()-last>60000){ss("owm-upd",String(Date.now()));location.reload();return;}}if(DASH)bar();},function(){});}catch(e){}}setTimeout(function(){chk(true);},1200);if(DASH){setInterval(function(){if(!document.hidden)chk(false);},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(false);});}})();</script>
 
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1715,6 +1715,9 @@ function buildDoc(kind,d){
   var t=itemsTotal(d);
   var osum=onceSum(d.items), bsum0=budgetSum(d.items), msum=t.sub-bsum0-osum, feeLines=(osum&&msum>0?2:(bsum0?1:0))+(bsum0?1:0);
   (function(){ var bs=feeLines*19, lf0=(isInv&&lateFee(d)?19:0)+(isInv&&splitPct(d)?(partPaid(d)?66:46):0); if(end+80+bs+lf0>790){ pdfContinue(doc); end=40; } })();
+  var sh=0, sx=0, lf=0;
+  if(!isInv && d.pick){ P(doc,MINT); doc.roundedRect(300,end+18,R-300,25,5,5,"F"); font(doc,"bold",9); T(doc,NAVY); doc.text("CHOOSE ONE PACKAGE",314,end+34); font(doc,"normal",8.5); T(doc,GRAY); doc.text("prices per month",R-10,end+34,{align:"right"}); sh=-30; }
+  else {
   font(doc,"normal",8.5); T(doc,GRAY);
   var bsum=sum(d.items.filter(function(i){ return i.budget; }),function(i){ return (+i.q||0)*(+i.p||0); }), ty=end+18, step=19;
   if(osum&&msum>0){ doc.text("MONTHLY FEES",465,ty,{align:"right"}); doc.text(num2(msum),R-10,ty,{align:"right"}); ty+=step; doc.text("ONE-TIME FEES",465,ty,{align:"right"}); doc.text(num2(osum),R-10,ty,{align:"right"}); ty+=step; }
@@ -1734,6 +1737,7 @@ function buildDoc(kind,d){
     yy+=19; doc.text(partWhen(d.part2).toUpperCase()+(+d.depFix>0?"":" ("+(100-sp)+"%)")+(d.status==="paid"?" · RECEIVED":""),465,yy,{align:"right"}); doc.text(num2(bl),R-10,yy,{align:"right"});
     sx=46;
     if(partPaid(d)){ yy+=24; P(doc,MINT); doc.roundedRect(360,yy-15,R-360,22,5,5,"F"); font(doc,"bold",9); T(doc,NAVY); doc.text("BALANCE DUE",374,yy); doc.text("$"+num2(bl),R-10,yy,{align:"right"}); sx=70; } }
+  }
   var ny=Math.max(589.9,end+105+sh+sx);
   var terms=[d.terms||""]; if(+S.settings.lateFee && (isInv?!d.waiveLate:!d.noLateClause)) terms.push("A $"+(+S.settings.lateFee)+" late fee applies if payment is made more than "+S.settings.lateDays+" days after the due date."); if(co.bank) terms.push(co.bank);
   (function(){ font(doc,"normal",8.5); var nL=0; String(d.notes||"").split("\n").forEach(function(x){ nL+=doc.splitTextToSize(x,232).length; }); var tL=0; terms.forEach(function(x){ tL+=doc.splitTextToSize(x,232).length; });
@@ -3029,6 +3033,7 @@ function quoteModal(q,prefill){
     '<div class="frow three"><div class="f"><label for="d-tax">Tax / VAT (%)</label><input id="d-tax" type="number" min="0" step="0.1" value="'+(q.tax||0)+'"></div><div class="f"><label for="d-status">Status</label><select id="d-status">'+[["draft","Draft"],["sent","Sent"],["accepted","Accepted"],["declined","Declined"]].map(function(x){ return '<option value="'+x[0]+'"'+(q.status===x[0]?" selected":"")+'>'+x[1]+'</option>'; }).join("")+'</select></div>'+
     '<div class="f"><label for="d-lead">Lead</label><select id="d-lead"><option value="">None</option>'+S.leads.map(function(l){ return '<option value="'+l.id+'"'+(l.id===q.leadId?" selected":"")+'>'+esc(l.business)+'</option>'; }).join("")+'</select></div></div>'+
     quoteLateBox(q)+
+    '<label class="check" style="margin:2px 0 12px"><input type="checkbox" id="d-pick"'+(q.pick?' checked':'')+'><span>Packages to choose from (no total on the PDF)</span></label>'+
     '<div class="frow"><div class="f"><label for="d-notes">Notes</label><textarea id="d-notes">'+esc(q.notes)+'</textarea></div><div class="f"><label for="d-terms">Payment terms</label><textarea id="d-terms">'+esc(q.terms)+'</textarea></div></div>'+
     '<p class="hint" style="margin:0">Setting the status to Sent starts the 3 follow-ups on the lead.</p>'+
     '<p class="form-err" id="formErr" hidden></p></form>',
@@ -3246,7 +3251,7 @@ function collectDoc(kind,form){
   d.number=number; var fe=fv("d-from").trim(); d.fromEmail=fe; S.settings.company.email=fe; d.preparedBy=nameCase(fv("d-prep")); if(d.preparedBy) S.settings.lastPrep=d.preparedBy; d.items=items; d.tax=+fv("d-tax")||0; d.notes=document.getElementById("d-notes").value; d.terms=document.getElementById("d-terms").value;
   if(kind==="quote"){
     
-    var prevSt=d.status; d.date=fv("d-date"); d.validUntil=fv("d-valid"); d.toName=fv("d-to"); d.toPerson=fv("d-toperson"); d.toAddress=fv("d-addr"); d.toEmail=fv("d-email"); d.toPhone=fv("d-phone"); d.status=fv("d-status"); d.noLateClause=fv("d-nolate")==="1"; d.leadId=fv("d-lead"); d.clientId=d.clientId||"";
+    var prevSt=d.status; d.date=fv("d-date"); d.validUntil=fv("d-valid"); d.toName=fv("d-to"); d.toPerson=fv("d-toperson"); d.toAddress=fv("d-addr"); d.toEmail=fv("d-email"); d.toPhone=fv("d-phone"); d.status=fv("d-status"); d.noLateClause=fv("d-nolate")==="1"; var _pk=document.getElementById("d-pick"); d.pick=!!(_pk&&_pk.checked); if(!d.pick) delete d.pick; d.leadId=fv("d-lead"); d.clientId=d.clientId||"";
     if(!id){ S.quotes.push(d); bumpNumber("quote",number); }
     if(d.status==="accepted" && prevSt!=="accepted" && !(d.clientId && client(d.clientId).id)) ONBOARD={q:d.id};
     if(d.leadId){ var l=S.leads.find(function(x){ return x.id===d.leadId; }); if(l){ l.quoteId=d.id;
